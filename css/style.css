@@ -1,0 +1,500 @@
+:root {
+    --bg: #0d0808;
+    --panel: #150d0e;
+    --line: #3a1d1f;
+    --red: #c4605b;
+    --dark-red: #8e3a3d;
+    --rose: #e3a39c;
+    --text: #fbf6f5;
+    --dim: #c7b8b4;
+    --heading: "Oxanium", system-ui, sans-serif;
+    --body: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --radius: 6px;
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1rem/1.75 var(--body);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    font-family: var(--heading);
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin: 0 0 1rem;
+    max-width: 62ch;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Faint scanlines and vignette over the whole page */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(rgba(0,0,0,.12) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.4));
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+    width: min(1080px, 100% - 3rem);
+    margin-inline: auto;
+}
+
+.section {
+    padding: clamp(4.5rem, 10vw, 8rem) 0;
+    border-top: 1px solid var(--line);
+}
+
+/* Shared look for cards and for label/value rows */
+.project, .now > div, .rig {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.rows {
+    margin: 0;
+    border-top: 1px solid var(--line);
+}
+
+.rows div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.rows dt {
+    color: var(--dim);
+}
+
+.rows dd {
+    margin: 0;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    text-align: center;
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(142,58,61,.2), transparent 70%);
+}
+
+#field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero__inner {
+    position: relative;
+    padding: 5rem 1.5rem;
+}
+
+.hero h1 {
+    font-size: clamp(1.15rem, 3.1vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: .06em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(196,96,91,.25);
+}
+
+.hero h1 span {
+    display: block;
+}
+
+.glyphs {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2.2rem;
+}
+
+.glyphs a {
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+.glyphs a:hover, .project__links a:hover {
+    color: var(--rose);
+}
+
+.glyphs svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.glyphs .solid {
+    fill: currentColor;
+    stroke: none;
+    padding: .12rem;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 1.4rem;
+    left: 50%;
+    translate: -50% 0;
+    color: var(--dim);
+    font-size: .85rem;
+    letter-spacing: .1em;
+    text-decoration: none;
+}
+
+/* ---------- About ---------- */
+.about__grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+}
+
+.about h2 {
+    margin-bottom: 1.4rem;
+}
+
+.about .rows {
+    margin: 1.8rem 0 2rem;
+}
+
+.portrait {
+    margin: 0;
+}
+
+.portrait img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 22px 22px 120px 22px;
+    filter: sepia(.35) saturate(1.1) brightness(.95);
+    box-shadow: 0 20px 60px rgba(0,0,0,.45), 0 0 0 1px var(--line);
+}
+
+.portrait figcaption {
+    margin-top: 1rem;
+    color: var(--dim);
+    font-size: .8rem;
+}
+
+.status::before {
+    content: "";
+    display: inline-block;
+    width: .55rem;
+    height: .55rem;
+    margin-right: .6rem;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+.btn {
+    display: inline-block;
+    padding: .75rem 1.5rem;
+    background: var(--red);
+    color: #1a0a0a;
+    border-radius: var(--radius);
+    font: 600 .95rem var(--heading);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: var(--rose);
+}
+
+/* ---------- Projects ---------- */
+.projects {
+    display: grid;
+    gap: 1.6rem;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: 1.8rem;
+    align-items: center;
+    padding: 1.2rem;
+}
+
+.project__banner {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.project__banner img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.project__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: .6rem;
+}
+
+.project__year {
+    color: var(--dim);
+    font-size: .85rem;
+}
+
+.project p {
+    font-size: .95rem;
+}
+
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: 1.1rem;
+}
+
+.stack li, .badge {
+    border: 1px solid var(--dark-red);
+    border-radius: var(--radius);
+    font-size: .78rem;
+    padding: .1rem .6rem;
+}
+
+.stack li {
+    color: var(--rose);
+}
+
+.project__links {
+    display: flex;
+    gap: 1.4rem;
+    font-size: .9rem;
+}
+
+.project__links a {
+    color: var(--red);
+    text-underline-offset: 4px;
+}
+
+/* ---------- Skills ---------- */
+.skills {
+    border-top: 1px solid var(--line);
+}
+
+.skills li {
+    display: grid;
+    grid-template-columns: minmax(200px, 18rem) 1fr;
+    gap: 1.5rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.skills h3, .now h3 {
+    color: var(--rose);
+}
+
+.skills p {
+    margin: 0;
+    color: var(--dim);
+    font-size: .95rem;
+}
+
+.badge {
+    margin-left: .5rem;
+    font: 400 .72rem var(--body);
+    color: var(--text);
+    vertical-align: middle;
+}
+
+/* ---------- Right now ---------- */
+.now {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+}
+
+.now > div {
+    padding: 1.8rem;
+}
+
+.now h3 {
+    margin-bottom: 1rem;
+}
+
+.now p {
+    margin: 0 0 1rem;
+    color: var(--dim);
+    font-size: .95rem;
+}
+
+.now p:last-child {
+    margin: 0;
+}
+
+.now strong {
+    display: block;
+    color: var(--text);
+    font: 600 1.05rem var(--heading);
+}
+
+/* ---------- Setup ---------- */
+.setup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+}
+
+.rig {
+    overflow: hidden;
+}
+
+.rig img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid var(--line);
+}
+
+.rig__body {
+    padding: 1.6rem;
+}
+
+.rig h3 {
+    margin-bottom: .6rem;
+}
+
+.rig p {
+    color: var(--dim);
+    font-size: .95rem;
+}
+
+.rig .rows {
+    margin-top: 1.2rem;
+    font-size: .9rem;
+}
+
+/* ---------- Hobbies ---------- */
+.hobbies {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
+}
+
+.hobbies li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--dark-red);
+}
+
+.hobbies h3 {
+    margin-bottom: .5rem;
+}
+
+.hobbies p {
+    color: var(--dim);
+    font-size: .9rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: .8rem;
+}
+
+footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+    .about__grid, .project, .now, .setup, .skills li {
+        grid-template-columns: 1fr;
+    }
+
+    .skills li {
+        gap: .3rem;
+    }
+
+    .portrait {
+        max-width: 300px;
+    }
+
+    .hobbies {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .rows div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hobbies {
+        grid-template-columns: 1fr;
+    }
+}
